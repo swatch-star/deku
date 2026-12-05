@@ -83,3 +83,18 @@ nav svg{width:18px;height:18px}
 nav button{font-size:10px;line-height:1.2;gap:3px;min-height:44px}
 @media(max-width:360px){main{padding-left:10px;padding-right:10px}h1{font-size:18px}.big{font-size:22px}.hero .big{font-size:25px}.card{padding:10px}}
 .brand{display:flex;align-items:center;gap:9px}.brand-logo{display:block;width:62px;height:44px;object-fit:cover;border-radius:8px;flex:none}.brand>div{min-width:0}@media(max-width:360px){.brand-logo{width:54px;height:38px}.brand{gap:7px}}
+
+/* YOU SAY RUN — launch sequence */
+#launch{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(ellipse at 50% 45%,#087b5c 0%,#064b39 50%,#092b24 100%);overflow:hidden;pointer-events:none;animation:ysr-exit 1.55s both}
+.launch-halo{position:absolute;width:min(78vw,400px);aspect-ratio:1;border-radius:50%;border:1px solid #e9b73b55;box-shadow:0 0 60px #ffce382a,inset 0 0 50px #ffe5831a;animation:ysr-halo 1.2s both}
+.launch-mark{position:relative;width:min(76vw,360px);aspect-ratio:1.5;overflow:hidden;border-radius:20px;box-shadow:0 14px 45px #001d1590;animation:ysr-rise .62s cubic-bezier(.17,.83,.3,1) both}
+.launch-mark img{width:100%;height:100%;display:block;object-fit:contain}
+.launch-shine{position:absolute;inset:-40% -100%;background:linear-gradient(115deg,transparent 41%,#fff8d51a 46%,#fff8d5b0 50%,#ffce3b44 53%,transparent 59%);transform:translateX(-52%);animation:ysr-shine .8s .28s both}
+.launch-star{position:absolute;top:18%;right:23%;width:34px;height:34px;background:#fff4b5;clip-path:polygon(50% 0,58% 41%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 41%);filter:drop-shadow(0 0 7px #ffda54);animation:ysr-star .55s .58s both}
+.launch-word{position:relative;color:#f6f5ef;font-weight:800;font-size:24px;letter-spacing:.16em;text-align:center;animation:ysr-rise .55s .12s both}.launch-word span{color:#f6c338}.launch-word small{display:block;font-size:10px;letter-spacing:.25em;margin-top:5px;color:#f0d489}
+@keyframes ysr-rise{from{opacity:0;transform:translateY(12px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ysr-halo{from{opacity:0;transform:scale(.65)}40%{opacity:1}to{opacity:0;transform:scale(1.35)}}
+@keyframes ysr-shine{from{transform:translateX(-52%)}to{transform:translateX(52%)}}
+@keyframes ysr-star{0%,100%{opacity:0;transform:scale(.1) rotate(-20deg)}45%{opacity:1;transform:scale(1.3) rotate(12deg)}}
+@keyframes ysr-exit{0%,76%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#launch{display:none;animation:none}}
