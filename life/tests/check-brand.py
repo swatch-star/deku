@@ -9,7 +9,8 @@ class Links(HTMLParser):
   if tag=='link': self.links[a['rel']]=a
 p=Links();p.feed((root/'index.html').read_text())
 def check_png(file,size):
- data=(root/file).read_bytes()
+ assert file.startswith('https://swatch-star.github.io/deku/life/')
+ data=(root/file.rsplit('/',1)[-1]).read_bytes()
  assert data[:8]==b'\x89PNG\r\n\x1a\n'
  assert struct.unpack('>II',data[16:24])==(size,size)
 check_png(p.links['apple-touch-icon']['href'],180)
