@@ -98,3 +98,7 @@ nav button{font-size:10px;line-height:1.2;gap:3px;min-height:44px}
 @keyframes ysr-star{0%,100%{opacity:0;transform:scale(.1) rotate(-20deg)}45%{opacity:1;transform:scale(1.3) rotate(12deg)}}
 @keyframes ysr-exit{0%,76%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#launch{display:none;animation:none}}
+
+.record-date{margin:0 0 12px;color:#68796e;font-size:13px}.record-date summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:7px 0}.record-date summary::-webkit-details-marker{display:none}.record-date summary span{color:#18392e;text-decoration:underline}.record-date[open]{padding-bottom:8px}#fields h2:focus{outline:none}
+
+.life-counter{border-left:3px solid #f3d65b}.life-counter .big{font-variant-numeric:tabular-nums;color:#18392e}
