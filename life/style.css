@@ -1,0 +1,84 @@
+:root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#18392e;background:#f6f5ef;font-size:16px;--green:#18392e;--yellow:#f3d65b;--line:#e6e5dc}*{box-sizing:border-box}body{margin:0}header{max-width:920px;margin:auto;padding:20px 20px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{font-weight:950;font-size:28px;letter-spacing:-2px}.brand span{color:#c6a316}.brand small{display:block;font-size:10px;letter-spacing:1.5px;font-weight:700;color:#68796e}main{max-width:920px;margin:auto;padding:12px 20px 115px}h1{font-size:28px;margin:5px 0 16px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.65}small,.muted{color:#68796e;font-size:13px}.eyebrow{font-size:12px;letter-spacing:1.4px;font-weight:800;color:#6a7b70}.hero{background:var(--green);color:white;border-radius:24px;padding:23px;margin-bottom:16px}.hero .eyebrow,.hero small{color:#e9d56d}.hero h1{margin:8px 0}.hero p{margin:6px 0;color:#d7e2d8}.big{font-size:34px;font-weight:850;letter-spacing:-1px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:12px;min-width:0}.grid .card{margin:0}.section{margin-top:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.entry{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.entry:last-child{border-bottom:0}.entry strong{display:block}.entry p{margin:5px 0;white-space:pre-wrap}button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;background:var(--yellow);color:var(--green);padding:11px 15px;font-weight:750;cursor:pointer}button.quiet{background:#e9ede7;font-size:13px;padding:9px 12px}button.danger{background:#f3e2df;color:#8b302b}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b58b00;outline-offset:2px}input,textarea,select{width:100%;border:1px solid #d8ded5;border-radius:10px;background:#fbfcf9;padding:11px;color:var(--green)}label{display:block;margin:12px 0 5px;font-weight:650;font-size:14px}textarea{min-height:80px;resize:vertical}.bar{height:9px;border-radius:10px;background:#e5e9e0;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:#6e9476;border-radius:10px}.hero .bar{background:#466357}.hero .bar span{background:var(--yellow)}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,920px);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -8px 25px #18392e0a}nav button{background:transparent;padding:8px 2px;font-size:12px;display:grid;place-items:center;gap:4px}nav button.active{background:var(--yellow)}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pill{display:inline-block;background:#e9ede7;padding:4px 9px;border-radius:20px;font-size:12px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.tabs button{background:#e9ede7}.tabs button.active{background:var(--yellow)}dialog{border:0;border-radius:20px;width:min(92%,520px);max-height:88vh;padding:22px;color:var(--green)}dialog::backdrop{background:#18392e99}#toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:var(--green);color:white;border-radius:12px;padding:12px;display:none;z-index:10}input[type=checkbox]{width:20px;height:20px;accent-color:#315e44}.empty{border:1px dashed #ccd5c9;border-radius:12px;padding:16px;color:#68796e;font-size:14px}.date{max-width:170px}.note{background:#f7edc4;border-radius:16px;padding:16px;margin-top:14px}.split{display:grid;gap:14px}@media(min-width:740px){.split{grid-template-columns:1fr 1fr}.grid.four{grid-template-columns:repeat(4,1fr)}}@media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:12px}.big{font-size:28px}}
+.year-control{margin:0 0 14px}.year-control input{max-width:130px}.year-control label{margin:0}
+
+/* Compact typography: quiet supporting text, strong key numbers. */
+:root{font-size:14px}
+header{padding:14px 16px 5px}
+.brand{font-size:25px;line-height:1;letter-spacing:-1.5px}
+.brand small{font-size:10px;letter-spacing:1.3px;margin-top:5px}
+main{padding:10px 16px 88px}
+h1{font-size:22px;font-weight:850;line-height:1.3;letter-spacing:-.55px;margin:4px 0 12px}
+h2{font-size:15px;font-weight:800;line-height:1.4;margin:0 0 8px}
+.hero{padding:17px 18px;border-radius:18px;margin-bottom:12px}
+.hero p{font-size:13px;margin:4px 0;line-height:1.5}
+.big{font-size:28px;font-weight:850;line-height:1.15;letter-spacing:-.8px;margin:5px 0}
+.hero .big{font-size:30px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:750}
+small,.muted{font-size:12px;line-height:1.45}
+.big small{font-size:11px;font-weight:600;letter-spacing:0}
+.card{border-radius:14px;padding:13px;margin-bottom:10px}
+.grid{gap:8px}
+.section{margin-top:16px}
+.split{gap:10px}
+.row{gap:8px}
+.entry{padding:10px 0}
+.entry strong{font-size:14px;font-weight:700;line-height:1.45}
+.entry p{font-size:13px;line-height:1.6;margin:4px 0}
+button{font-size:13px;padding:9px 12px;border-radius:9px;min-height:36px}
+button.quiet{font-size:12px;padding:7px 10px}
+input,textarea,select{font-size:16px;padding:9px;border-radius:8px}
+.date,.year-control input{font-size:14px;max-width:145px}
+label{font-size:13px;margin:9px 0 4px}
+textarea{min-height:68px}
+.bar{height:6px;margin:7px 0}
+.empty{font-size:12px;padding:12px;border-radius:9px;line-height:1.5}
+.note{padding:13px;border-radius:12px;margin-top:10px}
+.note p{font-size:13px;margin:5px 0}
+.tabs{gap:5px;margin-bottom:10px}
+.tabs button{font-size:12px;padding:7px 10px}
+nav{padding:5px 6px calc(5px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0}
+nav button{font-size:10px;min-height:44px;padding:5px 2px;gap:3px;border-radius:9px}
+nav svg{width:19px;height:19px}
+dialog{padding:17px;border-radius:16px}
+.actions{margin-top:13px}
+@media(max-width:360px){main{padding-left:10px;padding-right:10px}.card{padding:11px}h1{font-size:20px}.big{font-size:25px}}
+
+/* Refined compact rhythm and balanced hierarchy. */
+:root{font-size:13px}
+header{padding:13px 14px 5px}
+.brand{font-size:23px;letter-spacing:-1.1px}
+.brand small{font-size:10px;letter-spacing:1.05px;margin-top:4px}
+main{padding:9px 14px 76px}
+h1{font-size:19px;line-height:1.4;letter-spacing:-.35px;margin:3px 0 9px}
+h2{font-size:14px;line-height:1.45;margin:0 0 5px}
+.row>h2{margin:0}
+.hero{padding:14px 15px;border-radius:15px;margin-bottom:10px}
+.hero .big{font-size:27px}
+.hero p{font-size:12px;line-height:1.5}
+.big{font-size:24px;line-height:1.2;margin:4px 0 1px;letter-spacing:-.5px}
+.eyebrow{font-size:10px;letter-spacing:1.2px}
+small,.muted{font-size:11px;line-height:1.5}
+.big small{font-size:10px}
+.grid{gap:7px}
+.grid .card{min-height:66px;display:flex;flex-direction:column;justify-content:center}
+.card{padding:11px 12px;border-radius:12px;margin-bottom:8px}
+.section{margin-top:12px}
+.split{gap:8px}
+.row{gap:7px}
+.entry{padding:8px 0}
+.entry strong{font-size:13px;line-height:1.45}
+.entry p{font-size:12px;line-height:1.65}
+button{font-size:12px;padding:7px 10px;min-height:34px;border-radius:8px}
+button.quiet{font-size:11px;padding:6px 9px}
+.date,.year-control input{font-size:13px;max-width:132px}
+label{font-size:12px}
+.empty{padding:10px;font-size:12px}
+.bar{height:5px;margin:6px 0}
+.note{padding:11px 12px;margin-top:8px}
+.note p{font-size:12px}
+.tabs{gap:5px;margin-bottom:9px}
+.tabs button{font-size:11px;padding:6px 9px}
+nav{padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+nav svg{width:18px;height:18px}
+nav button{font-size:10px;line-height:1.2;gap:3px;min-height:44px}
+@media(max-width:360px){main{padding-left:10px;padding-right:10px}h1{font-size:18px}.big{font-size:22px}.hero .big{font-size:25px}.card{padding:10px}}
