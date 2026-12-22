@@ -4,14 +4,14 @@ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'num
 // Fixed life-counter reference date.
 const birth='1998-08-11';
 const livedDays=(d,now=today())=>Math.floor((Date.parse(now)-Date.parse(d))/86400000);
-function lifeCounter(){return '<div class="card life-counter"><div class="row"><div><small>MY LIFE / 生きた日数</small><div class="big">'+livedDays(birth).toLocaleString('ja-JP')+' <small>日</small></div></div></div><small>生まれた日から今日までの経過日数</small></div>'}
+function lifeCounter(){return '<div class="card life-counter"><div class="row"><div><small>MY LIFE / 生きた日数</small><div class="big"><span id="life-days">'+livedDays(birth).toLocaleString('ja-JP')+'</span> <small>日</small></div></div></div><small>生まれた日から今日までの経過日数</small></div>'}
 const clean=()=>({actions:[],tasks:[],goals:[],bucket:[],journals:[],logs:[],reviews:[]});
 let data=clean(), storageOK=true;try{const cached=JSON.parse(localStorage.getItem(KEY)||'null');if(cached)for(const k of Object.keys(data))if(Array.isArray(cached[k]))data[k]=cached[k]}catch{storageOK=false}
 let tab='home', day=today(), period='週次', lifeMode='goals', logType='すべて', goalYear=today().slice(0,4);
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch{storageOK=false;return false}}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',2200)}
-function persist(){toast(save()?'保存しました':'保存できません。バックアップを保存してください');render()}
+function persist(){const ok=save();toast(ok?'端末に保存しました':'保存できません。バックアップを保存してください');render();if(ok)window.dekuCloud?.changed()}
 const icons={home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',action:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/>',journal:'<path d="M12 5c-3-3-7-3-10-2v17c4-1 7-1 10 2 3-3 6-3 10-2V3c-3-1-7-1-10 2v17"/>',life:'<path d="M5 22V3m0 1c6-5 9 5 15 0v11c-6 5-9-5-15 0"/>',analysis:'<path d="M3 3v18h18M7 15l4-5 4 3 6-8"/>'};
 const labels={home:'ホーム',action:'行動',journal:'日記',life:'人生',analysis:'分析'};
 const btn=(txt,action,cls='')=>'<button type="button" class="'+cls+'" data-do="'+action+'">'+txt+'</button>';
@@ -29,7 +29,7 @@ function journal(){const j=byDay('journals')[0];return heading('REFLECT / JOURNA
 function life(){const a=lifeMode==='goals'?data.goals.filter(x=>String(x.year)===goalYear):data.bucket;return '<div class="eyebrow">DESIGN YOUR FUTURE</div><h1>人生設計</h1><div class="tabs">'+btn('年間目標','life:goals',lifeMode==='goals'?'active':'')+btn('人生リスト','life:bucket',lifeMode==='bucket'?'active':'')+'</div>'+(lifeMode==='goals'?'<div class="row year-control"><label for="goal-year">目標の年度</label><input id="goal-year" type="number" min="1900" max="2200" step="1" value="'+goalYear+'"></div>':'')+'<div class="hero"><small>'+ (lifeMode==='goals'?goalYear+' GOALS':'MY BUCKET LIST')+'</small><div class="big">'+a.filter(x=>lifeMode==='goals'?Number(x.progress)>=100:x.done).length+' / '+a.length+'</div>'+bar(pct(a.filter(x=>lifeMode==='goals'?Number(x.progress)>=100:x.done).length,a.length))+'<p>自分の未来を、自分でつくる。</p></div><div class="card"><div class="row"><h2>'+ (lifeMode==='goals'?'年間目標':'死ぬまでにやりたいこと')+'</h2>'+btn('＋ 追加','new:'+lifeMode)+'</div>'+list(lifeMode,a)+'</div>'}
 function range(p,d){const dt=new Date(d+'T00:00:00Z'), y=dt.getUTCFullYear(),m=dt.getUTCMonth(),s=new Date(dt),e=new Date(dt);if(p==='週次'){s.setUTCDate(s.getUTCDate()-((s.getUTCDay()+6)%7));e.setTime(s.getTime()+6*86400000)}else if(p==='月次'){s.setUTCDate(1);e.setUTCMonth(m+1,0)}else{s.setUTCMonth(0,1);e.setUTCMonth(11,31)}return [s.toISOString().slice(0,10),e.toISOString().slice(0,10)]}
 function analysis(){const [s,e]=range(period,day),within=x=>x.date>=s&&x.date<=e,a=data.actions.filter(within),t=data.tasks.filter(within),j=data.journals.filter(within),l=data.logs.filter(within),r=data.reviews.find(x=>x.period===period&&x.date===s);return heading('REVIEW / INSIGHTS','振り返り')+'<div class="tabs">'+['週次','月次','年次'].map(p=>btn(p,'period:'+p,p===period?'active':'')).join('')+'</div><div class="hero"><small>'+esc(s)+' 〜 '+esc(e)+'</small><div class="big">'+(sum(a)/60).toFixed(1)+' <small>時間</small></div><p>記録された行動時間</p></div><div class="grid four">'+stat('行動',a.length,'件')+stat('計画達成率',pct(t.filter(x=>x.done).length,t.length),'%')+stat('日記',j.length,'日')+stat('人生の記録',l.length,'件')+'</div><div class="card section"><h2>時間の使い方</h2>'+cats.map(c=>{const n=sum(a.filter(x=>x.category===c));return '<div class="row"><small>'+c+'</small><strong>'+n+'分</strong></div>'+bar(pct(n,sum(a)))}).join('')+'</div><div class="card"><div class="row"><h2>'+period+'レビュー</h2>'+btn(r?'編集':'＋ 振り返る','review')+'</div>'+(r?'<p>'+esc(r.note)+'</p><small>次の行動</small><p>'+esc(r.next)+'</p>':empty('数字から学び、次の行動を決めましょう。'))+'</div>'}
-function render(){$('app').innerHTML=({home,action,journal,life,analysis}[tab])()+(!storageOK?'<p class="note">端末保存が利用できません。保存データからバックアップしてください。</p>':'')+'<p class="muted">独立試作版 · このブラウザに保存 · 本番DEKUとは非連携</p>';$('nav').innerHTML=Object.entries(labels).map(([k,v])=>'<button data-do="tab:'+k+'" class="'+(tab===k?'active':'')+'" aria-current="'+(tab===k?'page':'false')+'"><svg viewBox="0 0 24 24">'+icons[k]+'</svg>'+v+'</button>').join('')}
+function render(){$('app').innerHTML=({home,action,journal,life,analysis}[tab])()+(!storageOK?'<p class="note">端末保存が利用できません。保存データからバックアップしてください。</p>':'')+'<p class="muted">DEKU LIFE MANAGEMENT · 端末保存とGoogle同期</p>';$('nav').innerHTML=Object.entries(labels).map(([k,v])=>'<button data-do="tab:'+k+'" class="'+(tab===k?'active':'')+'" aria-current="'+(tab===k?'page':'false')+'"><svg viewBox="0 0 24 24">'+icons[k]+'</svg>'+v+'</button>').join('')}
 const field=(name,label,v='',type='text',opts=[])=>'<label for="f-'+name+'">'+label+'</label>'+(type==='textarea'?'<textarea id="f-'+name+'" name="'+name+'">'+esc(v)+'</textarea>':type==='select'?'<select id="f-'+name+'" name="'+name+'">'+opts.map(o=>{const [val,txt]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(val)+'" '+(String(v)===String(val)?'selected':'')+'>'+esc(txt)+'</option>'}).join('')+'</select>':'<input id="f-'+name+'" name="'+name+'" type="'+type+'" value="'+esc(v)+'" '+(name==='title'||name==='date'?'required':'')+(type==='number'?' min="'+(name==='year'?1900:0)+'" max="'+(name==='year'?2200:name==='progress'?100:1440)+'" step="1"':'')+'>');
 let editing;
 function open(k,id){let x=data[k].find(v=>v.id===id)||{};editing={k,id};const f=(n,l,t='text',o=[],def='')=>field(n,l,x[n]??def,t,o);let h='<h2 tabindex="-1" autofocus>'+({actions:'行動ログ',tasks:'今日の計画',goals:'年間目標',bucket:'人生リスト',journals:'ジャーナリング',logs:'人生の記録',reviews:'振り返り'}[k])+'</h2>';
@@ -50,5 +50,12 @@ document.addEventListener('change',e=>{if(e.target.id==='f-date'){const summary=
 $('backup').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DEKU-life-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 render();
 
-// Refresh the counter when the app becomes active, without disturbing open forms.
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tab==="home"&&!$("modal").open)render()});
+// Refresh just the counter; never redraw a record form or reset the selected date.
+function refreshLifeCounter(){
+  const el=$("life-days");
+  if(el) el.textContent=livedDays(birth).toLocaleString("ja-JP");
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLifeCounter()});
+window.addEventListener("pageshow",refreshLifeCounter);
+window.addEventListener("focus",refreshLifeCounter);
+setInterval(refreshLifeCounter,1000);
