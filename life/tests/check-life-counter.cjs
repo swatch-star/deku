@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const source=fs.readFileSync('dist/app.js','utf8');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../app.js'),'utf8');
 let now=Date.parse('2026-12-21T14:59:59Z');
 class Clock extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
 const el={textContent:''},handlers={},timer=[];
